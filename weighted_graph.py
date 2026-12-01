@@ -49,7 +49,21 @@ class WeightedGraph:
 
     def jarnik(self, start):
         result = [] # final weighted edges in MST
-        # YOUR CODE HERE
+        visited = {start}
+        frontier = PriorityQueue()
+        for edge in self.edges_from(start):
+            frontier.put(edge)
+        while not frontier.empty():
+            edge = frontier.get()
+         
+            if edge.to in visited:
+                continue
+            result.append(edge)
+            visited.add(edge.to)
+           
+            for next_edge in self.edges_from(edge.to):
+                if next_edge.to not in visited:
+                    frontier.put(next_edge)
         
         return result
     
