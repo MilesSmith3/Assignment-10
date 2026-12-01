@@ -1,6 +1,6 @@
 # weighted_graph.py
 # A weighted graph stored using an adjacency list
-# Modified by:
+# Modified by: Miles Smith
 # Note: Please write this yourself, not using an LLM.
 from queue import PriorityQueue
 from dataclasses import dataclass
@@ -46,9 +46,7 @@ class WeightedGraph:
             return False
         return to in self.neighbors(from_)
 
-    # Perform jarnik's algorithm from *start*, looking through
-    # the entire graph to form a minimum-spanning-tree (MST)
-    # Returns a list of weighted edges composing the MST
+
     def jarnik(self, start):
         result = [] # final weighted edges in MST
         # YOUR CODE HERE
